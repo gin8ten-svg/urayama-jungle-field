@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>タコス図鑑 | URAYAMA JUNGLE FIELD</title>
+<meta name="description" content="アル・パストール、カルニータス、バルバコア、コチニータ・ピビル……メキシコ各地の本場のタコスを一覧で。タップすると、具材・焼き方・サルサ・食べ方のコツまで詳しく見られます。">
+<meta name="theme-color" content="#12200F">
+<link rel="canonical" href="https://gin8ten-svg.github.io/urayama-jungle-field/tacos.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="URAYAMA JUNGLE FIELD">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://gin8ten-svg.github.io/urayama-jungle-field/tacos.html">
+<meta property="og:title" content="タコス図鑑 | URAYAMA JUNGLE FIELD">
+<meta property="og:description" content="メキシコ各地の本場のタコスを一覧で。タップすると具材・焼き方・サルサ・食べ方のコツまで詳しく。">
+<meta property="og:image" content="https://gin8ten-svg.github.io/urayama-jungle-field/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="密林の中に「草をかき分け、密林を切り拓く。」の見出し">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%AE%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --deep:#12200F;
+    --green:#1E3318;
+    --green2:#2F4A2B;
+    --lime:#C6E85A;
+    --lime2:#87A83A;
+    --mud:#5C4630;
+    --mud-dark:#3B2E1E;
+    --paper:#F0EBDD;
+    --red:#C4462C;
+    --ink:#141A0F;
+    --corn:#E8B84A;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{
+    background:var(--deep);
+    color:var(--paper);
+    font-family:'Hiragino Kaku Gothic ProN',sans-serif;
+    overflow-x:hidden;
+    width:100%;
+    line-height:1.6;
+  }
+  body.locked{overflow:hidden;}
+  .carved{font-family:'Hiragino Maru Gothic ProN','Hiragino Kaku Gothic ProN',sans-serif; font-weight:900;}
+
+  header{
+    position:sticky; top:0; z-index:20;
+    display:flex; justify-content:space-between; align-items:center; gap:12px;
+    padding:16px 6vw; font-size:0.75rem; letter-spacing:0.08em;
+    background:rgba(10,16,8,0.88); backdrop-filter:blur(3px);
+    border-bottom:1px solid rgba(198,232,90,0.2);
+  }
+  header .logo{color:var(--lime); font-weight:900; text-decoration:none;}
+  header .back{color:var(--paper); text-decoration:none;}
+  header .back:hover{color:var(--lime);}
+
+  /* ===== 見出し ===== */
+  .intro{
+    padding:70px 6vw 40px; position:relative;
+    background:
+      radial-gradient(ellipse 80% 70% at 50% 0%, rgba(135,168,58,0.25), transparent 60%),
+      linear-gradient(180deg, var(--green), var(--deep));
+  }
+  .sign{
+    background:var(--mud); border:3px solid var(--ink); color:var(--paper);
+    padding:10px 20px; display:inline-block; transform:rotate(-4deg);
+    box-shadow:4px 4px 0 rgba(0,0,0,0.4); font-size:0.8rem; margin-bottom:24px;
+    position:relative;
+  }
+  .sign::before{content:'📌'; position:absolute; top:-14px; left:50%; transform:translateX(-50%);}
+  .intro h1{
+    font-size:clamp(2.2rem,6vw,4rem); line-height:1.2; color:#fff; margin-bottom:18px;
+    text-shadow:3px 3px 0 rgba(0,0,0,0.55);
+  }
+  .intro h1 em{color:var(--lime); font-style:normal;}
+  .intro p{max-width:560px; font-size:0.98rem;}
+
+  .basics{display:flex; flex-wrap:wrap; gap:16px; margin-top:34px;}
+  .stat-leaf{
+    background:var(--lime); color:var(--ink); padding:12px 22px; font-weight:900;
+    transform:rotate(-2deg); box-shadow:3px 3px 0 rgba(0,0,0,0.3);
+    clip-path:polygon(6% 0, 100% 0, 94% 100%, 0 100%); max-width:300px;
+  }
+  .stat-leaf:nth-child(even){transform:rotate(2deg); background:var(--paper);}
+  .stat-leaf b{display:block; font-size:1.05rem;}
+  .stat-leaf span{font-size:0.76rem; font-weight:700; line-height:1.5; display:block;}
+
+  section{padding:50px 6vw 90px; position:relative;}
+  .section-head{margin-bottom:28px;}
+  .section-head .tag{
+    display:inline-block; background:var(--lime); color:var(--ink); font-weight:900;
+    padding:5px 16px; font-size:0.75rem; transform:rotate(-2deg); margin-bottom:14px;
+    box-shadow:2px 2px 0 rgba(0,0,0,0.3);
+  }
+  .section-head h2{font-size:1.9rem; text-shadow:2px 2px 0 rgba(0,0,0,0.4);}
+  .section-head p{font-size:0.86rem; opacity:0.85; margin-top:6px;}
+
+  /* ===== 絞り込み ===== */
+  .filters{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:36px;}
+  .filters button{
+    font:inherit; font-size:0.8rem; font-weight:900; cursor:pointer;
+    background:var(--mud-dark); color:var(--paper); border:2px solid var(--ink);
+    padding:8px 16px; box-shadow:3px 3px 0 rgba(0,0,0,0.4);
+    transition:transform 0.15s ease;
+  }
+  .filters button:hover{transform:translateY(-2px);}
+  .filters button[aria-pressed="true"]{background:var(--lime); color:var(--ink);}
+
+  /* ===== 一覧 ===== */
+  .taco-grid{list-style:none; display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:34px 28px;}
+  .taco-grid li[hidden]{display:none;}
+  .wood-board{
+    width:100%; height:100%; text-align:left; font:inherit; color:var(--paper); cursor:pointer;
+    background:linear-gradient(160deg, var(--mud), var(--mud-dark));
+    background-image:repeating-linear-gradient(90deg, rgba(0,0,0,0.06) 0 3px, transparent 3px 14px), linear-gradient(160deg, var(--mud), var(--mud-dark));
+    border:3px solid var(--ink); padding:22px 22px 20px; position:relative;
+    box-shadow:5px 6px 0 rgba(0,0,0,0.4);
+    display:flex; flex-direction:column; gap:8px;
+    transition:transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .taco-grid li:nth-child(3n+1) .wood-board{transform:rotate(-1.5deg);}
+  .taco-grid li:nth-child(3n+2) .wood-board{transform:rotate(1.5deg);}
+  .wood-board:hover{transform:rotate(0) translateY(-4px) !important; box-shadow:7px 10px 0 rgba(0,0,0,0.45);}
+  .wood-board .emoji{font-size:2.6rem; line-height:1; filter:drop-shadow(2px 2px 0 rgba(0,0,0,0.4));}
+  .wood-board .cat{
+    position:absolute; top:-12px; right:14px; background:var(--red); color:#fff;
+    font-size:0.72rem; font-weight:900; padding:4px 12px; border-radius:20px;
+    box-shadow:2px 2px 0 rgba(0,0,0,0.4);
+  }
+  .wood-board h3{color:var(--lime); font-size:1.15rem; line-height:1.35;}
+  .wood-board .es{font-size:0.74rem; opacity:0.75; font-style:italic; letter-spacing:0.03em;}
+  .wood-board .region{font-size:0.75rem; font-weight:700;}
+  .wood-board .region::before{content:'📍'; margin-right:4px;}
+  .wood-board .lead{font-size:0.84rem; opacity:0.92; line-height:1.7;}
+  .wood-board .more{margin-top:auto; padding-top:6px; font-size:0.74rem; font-weight:900; color:var(--lime);}
+  .wood-board .more::after{content:' ▶';}
+
+  /* ===== 詳細 ===== */
+  dialog{
+    margin:auto; padding:0; border:3px solid var(--ink);
+    width:min(720px, calc(100% - 32px)); max-height:calc(100% - 48px);
+    background:var(--deep); color:var(--paper);
+    box-shadow:8px 8px 0 rgba(0,0,0,0.5);
+    overflow:hidden;
+  }
+  dialog[open]{display:flex; flex-direction:column; animation:pop 0.22s ease-out;}
+  dialog::backdrop{background:rgba(5,10,4,0.78); backdrop-filter:blur(2px);}
+  @keyframes pop{from{opacity:0; transform:translateY(16px) scale(0.98);} to{opacity:1; transform:none;}}
+
+  .d-head{
+    position:relative; padding:28px 28px 22px; flex-shrink:0;
+    background:linear-gradient(160deg, var(--mud), var(--mud-dark));
+    background-image:repeating-linear-gradient(90deg, rgba(0,0,0,0.06) 0 3px, transparent 3px 14px), linear-gradient(160deg, var(--mud), var(--mud-dark));
+    border-bottom:3px solid var(--ink);
+  }
+  .d-close{
+    position:absolute; top:14px; right:14px; z-index:2; width:44px; height:44px;
+    font:inherit; font-size:1.2rem; font-weight:900; cursor:pointer;
+    background:var(--paper); color:var(--ink); border:2px solid var(--ink);
+    box-shadow:2px 2px 0 rgba(0,0,0,0.4);
+  }
+  .d-emoji{font-size:3.4rem; line-height:1; display:block; margin-bottom:8px; filter:drop-shadow(3px 3px 0 rgba(0,0,0,0.4));}
+  .d-head h2{font-size:clamp(1.5rem,4.5vw,2.1rem); color:var(--lime); line-height:1.25; padding-right:48px; text-shadow:2px 2px 0 rgba(0,0,0,0.4);}
+  .d-es{font-style:italic; opacity:0.8; font-size:0.86rem; margin-top:2px;}
+  .d-tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
+  .area-pin{background:var(--red); color:#fff; font-size:0.72rem; font-weight:900; padding:5px 12px; border-radius:20px; box-shadow:2px 2px 0 rgba(0,0,0,0.4);}
+  .area-pin.loc::before{content:'📍'; margin-right:4px;}
+  .area-pin.alt{background:var(--lime); color:var(--ink);}
+
+  .d-body{padding:24px 28px 8px; overflow-y:auto; overscroll-behavior:contain;}
+  .d-lead{font-size:0.98rem; margin-bottom:22px; padding-left:14px; border-left:4px solid var(--lime);}
+  .d-specs{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-bottom:24px;}
+  .spec{background:var(--green); border:2px solid var(--ink); padding:14px 16px; box-shadow:3px 3px 0 rgba(0,0,0,0.35);}
+  .spec dt{font-size:0.72rem; font-weight:900; color:var(--lime); margin-bottom:4px;}
+  .spec dd{font-size:0.86rem; line-height:1.7;}
+  .spec.wide{grid-column:1 / -1;}
+  .toppings{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;}
+  .toppings li{list-style:none; background:var(--paper); color:var(--ink); font-size:0.76rem; font-weight:700; padding:3px 10px; transform:rotate(-1deg);}
+  .toppings li:nth-child(even){transform:rotate(1.5deg); background:var(--corn);}
+  .d-note{
+    background:var(--paper); color:var(--ink); padding:18px 20px; margin:0 4px 24px;
+    transform:rotate(-1deg); box-shadow:4px 4px 0 rgba(0,0,0,0.35); position:relative;
+  }
+  .d-note::before{content:'📌'; position:absolute; top:-12px; left:18px;}
+  .d-note h3{font-size:0.86rem; margin-bottom:4px; color:var(--red);}
+  .d-note p{font-size:0.86rem; line-height:1.75;}
+
+  .d-foot{
+    display:flex; justify-content:space-between; gap:10px; flex-shrink:0;
+    padding:14px 20px; background:rgba(0,0,0,0.3); border-top:2px solid var(--ink);
+  }
+  .arrow-sign{
+    font:inherit; cursor:pointer; border:none; background:var(--red); color:#fff; padding:10px 18px;
+    font-size:0.76rem; font-weight:900; box-shadow:3px 3px 0 rgba(0,0,0,0.4);
+    max-width:48%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .arrow-sign.next::after{content:' ▶';}
+  .arrow-sign.prev{background:var(--mud);}
+  .arrow-sign.prev::before{content:'◀ ';}
+
+  footer{padding:60px 6vw; text-align:center; background:linear-gradient(180deg, var(--deep), #0A0F06); font-size:0.82rem;}
+  footer .handle{font-size:1.5rem; color:var(--lime); margin-bottom:12px;}
+  footer a{color:inherit;}
+  footer a:hover{color:var(--lime);}
+
+  a, button{outline-offset:3px;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--lime);}
+
+  @media(prefers-reduced-motion: reduce){
+    dialog[open]{animation:none;}
+    .wood-board, .filters button{transition:none;}
+  }
+
+  @media(max-width:720px){
+    header{font-size:0.7rem; padding:14px 16px;}
+    .intro{padding:48px 16px 30px;}
+    section{padding:40px 16px 70px;}
+    .taco-grid{grid-template-columns:1fr; gap:28px;}
+    .stat-leaf{max-width:none; flex:1 1 100%;}
+    dialog{width:100%; max-width:100%; max-height:92%; margin:auto 0 0; border-left:none; border-right:none; border-bottom:none; box-shadow:none;}
+    .d-head{padding:22px 18px 18px;}
+    .d-body{padding:20px 18px 4px;}
+    .d-specs{grid-template-columns:1fr;}
+    .d-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom));}
+  }
+</style>
+
+<header>
+  <a class="logo carved" href="./">🌴 URAYAMA JUNGLE FIELD</a>
+  <a class="back" href="./">← 開拓記へ戻る</a>
+</header>
+
+<div class="intro">
+  <div class="sign">番外編 / タコス図鑑</div>
+  <h1 class="carved">密林で食べたい、<br><em>本場のタコス。</em></h1>
+  <p>メキシコの各地で生まれた、本場のタコスを集めました。カードをタップすると、具材・焼き方・トッピング・食べ方のコツまで詳しく見られます。</p>
+  <div class="basics">
+    <div class="stat-leaf"><b>🌽 トルティーヤ</b><span>中部・南部はとうもろこし、北部は小麦粉が主流。屋台では小さなコーンを2枚重ねにすることが多い。</span></div>
+    <div class="stat-leaf"><b>🌶 サルサ</b><span>緑（トマティーヨ）と赤（トマト・乾燥唐辛子）が基本。辛さは自分で足す。</span></div>
+    <div class="stat-leaf"><b>🧅 コン・トド</b><span>「全部のせ」の合言葉。刻み玉ねぎとパクチーがのってくる。</span></div>
+  </div>
+</div>
+
+<main>
+  <section>
+    <div class="section-head">
+      <span class="tag">🌮 タコス一覧</span>
+      <h2>本場のタコス <span id="count"></span></h2>
+      <p>具材で絞り込めます。</p>
+    </div>
+    <div class="filters" role="group" aria-label="具材で絞り込み" id="filters"></div>
+    <ul class="taco-grid" id="grid"></ul>
+  </section>
+</main>
+
+<dialog id="detail" aria-labelledby="d-title">
+  <div class="d-head">
+    <button class="d-close" type="button" id="d-close" aria-label="閉じる">✕</button>
+    <span class="d-emoji" id="d-emoji" aria-hidden="true"></span>
+    <h2 class="carved" id="d-title"></h2>
+    <p class="d-es" id="d-es" lang="es"></p>
+    <div class="d-tags" id="d-tags"></div>
+  </div>
+  <div class="d-body" id="d-body"></div>
+  <div class="d-foot">
+    <button class="arrow-sign prev" type="button" id="d-prev"></button>
+    <button class="arrow-sign next" type="button" id="d-next"></button>
+  </div>
+</dialog>
+
+<footer>
+  <div class="handle carved">🌴 @ginji.campfield</div>
+  <a href="./">ジャングル開拓記のトップへ</a>
+</footer>
+
+<script>
+const CATS = [
+  {id:'all', label:'すべて'},
+  {id:'pork', label:'🐖 豚'},
+  {id:'beef', label:'🐄 牛'},
+  {id:'goat', label:'🐐 羊・山羊'},
+  {id:'sea', label:'🐟 魚介'},
+  {id:'other', label:'🌱 野菜・その他'}
+];
+
+const TACOS = [
+  {
+    id:'al-pastor', emoji:'🍍', cat:'pork',
+    name:'アル・パストール', es:'Tacos al pastor', region:'メキシコシティ',
+    lead:'赤いタレに漬けた豚肉を縦型の回転串であぶり、薄く削ぎ落とす。メキシコシティの夜の屋台の主役。',
+    main:'豚の肩肉などの薄切りを、グアヒージョ唐辛子・アチョーテ・酢・スパイスのアドボ（漬けダレ）に漬け込む。',
+    tortilla:'とうもろこしの小さなトルティーヤ',
+    cook:'「トロンポ」と呼ばれる縦型の串に肉を積み重ね、横から火を当ててあぶる。焼けた表面を包丁で削ぎ、トルティーヤで受ける。',
+    toppings:['パイナップル','刻み玉ねぎ','パクチー','サルサ・ベルデ','ライム'],
+    tip:'トロンポのてっぺんに刺さったパイナップルも一緒に削いでもらうのが定番。「コン・トド（全部のせ）」で頼もう。',
+    trivia:'20世紀前半、レバノン系の移民が持ち込んだ羊肉のシャワルマが原型。豚肉とメキシコの唐辛子に置き換わって、いまの形になったと言われる。'
+  },
+  {
+    id:'carnitas', emoji:'🐖', cat:'pork',
+    name:'カルニータス', es:'Carnitas', region:'ミチョアカン州',
+    lead:'豚肉をラードでじっくり煮込んだ、外はカリッと中はほろほろのタコス。',
+    main:'豚の肩・バラ・皮・胃袋など、いろいろな部位。',
+    tortilla:'とうもろこしのトルティーヤ',
+    cook:'大きな銅鍋（カソ）にラードを張り、豚肉を数時間かけて煮る。最後に火を強めて表面を香ばしく仕上げる。',
+    toppings:['刻み玉ねぎ','パクチー','サルサ・ベルデ','ライム','唐辛子のピクルス'],
+    tip:'赤身の「マシーサ」、皮の「クエリート」など部位を指定して頼める。迷ったら全部混ぜの「スルティード」。',
+    trivia:'ミチョアカン州のキロガという町が本場として有名。仕上げにオレンジ果汁などを加えて、照りと香りを出す店もある。'
+  },
+  {
+    id:'cochinita-pibil', emoji:'🍊', cat:'pork',
+    name:'コチニータ・ピビル', es:'Cochinita pibil', region:'ユカタン半島',
+    lead:'オレンジ色の豚肉がとろとろにほぐれる、マヤの伝統料理のタコス。',
+    main:'豚肉を、アチョーテ（ベニノキの種のペースト）とサワーオレンジの果汁に漬け込む。',
+    tortilla:'とうもろこしのトルティーヤ',
+    cook:'漬け込んだ豚肉をバナナの葉で包み、じっくり蒸し焼きにする。伝統的には地面に掘った穴の窯で焼く。',
+    toppings:['紫玉ねぎのサワーオレンジ漬け','ハバネロのサルサ'],
+    tip:'ハバネロのサルサはかなり辛い。最初はほんの少しだけ。',
+    trivia:'「ピビル」はマヤ語で「地中の窯（ピブ）で焼いたもの」という意味。ユカタンでは朝ごはんにも食べられる。'
+  },
+  {
+    id:'carne-asada', emoji:'🔥', cat:'beef',
+    name:'カルネ・アサーダ', es:'Carne asada', region:'メキシコ北部（ソノラ州など）',
+    lead:'炭火で焼いた牛肉を刻んでのせる、牧畜の盛んな北部のタコス。焚き火・炭火との相性は抜群。',
+    main:'牛の薄切り肉（ハラミなど）に塩をふる。',
+    tortilla:'小麦粉のトルティーヤ（北部）／とうもろこしのトルティーヤ',
+    cook:'炭火で一気に焼き上げ、まな板の上で細かく刻む。',
+    toppings:['ワカモレ','焼いた葉玉ねぎ','サルサ','ラディッシュ','ライム'],
+    tip:'葉玉ねぎ（セボジータ）を丸ごと一緒に焼いて添えるのが北部流。',
+    trivia:'北部では、週末に家族や仲間と炭火を囲んで肉を焼く集まりそのものを「カルネ・アサーダ」と呼ぶ。'
+  },
+  {
+    id:'suadero', emoji:'🥩', cat:'beef',
+    name:'スアデロ', es:'Tacos de suadero', region:'メキシコシティ',
+    lead:'牛肉を脂で煮てから焼く。やわらかさと香ばしさが同居する、首都の屋台の定番。',
+    main:'牛のバラと脚のあいだの、薄くてやわらかい部位。',
+    tortilla:'とうもろこしの小さなトルティーヤ',
+    cook:'中央が盛り上がった丸い鉄板（チョリセラ）を使い、まわりにたまった脂でじっくり煮て、中央の熱い部分で焼き目をつける。',
+    toppings:['刻み玉ねぎ','パクチー','サルサ・ロハ','ライム'],
+    tip:'チョリソと合わせた「カンペチャーノ（ミックス）」も人気。',
+    trivia:'同じ鉄板でチョリソやトリパ（腸）も一緒に煮焼きしているので、屋台では組み合わせを選ぶ楽しみがある。'
+  },
+  {
+    id:'lengua', emoji:'👅', cat:'beef',
+    name:'レングア', es:'Tacos de lengua', region:'メキシコ各地',
+    lead:'牛タンをやわらかく煮込んだ、とろける食感のタコス。',
+    main:'牛タン。',
+    tortilla:'とうもろこしのトルティーヤ',
+    cook:'玉ねぎ・にんにく・ローリエと一緒に数時間煮て皮をむき、刻んで鉄板で温める。',
+    toppings:['刻み玉ねぎ','パクチー','サルサ・ベルデ'],
+    tip:'牛の頭の肉を使う「タコス・デ・カベサ」の屋台で、部位のひとつとして選べることが多い。',
+    trivia:'ほかの部位より手間がかかるぶん、少し高めの値段がついていることも多い人気者。'
+  },
+  {
+    id:'barbacoa', emoji:'🐑', cat:'goat',
+    name:'バルバコア', es:'Barbacoa', region:'イダルゴ州など中央高原',
+    lead:'羊肉を葉で包んで、地中の窯で一晩蒸し焼きにする。週末の朝のごちそう。',
+    main:'羊肉（地域によって山羊や牛）。',
+    tortilla:'とうもろこしのトルティーヤ',
+    cook:'マゲイ（リュウゼツラン）の葉で肉を包み、焼け石を入れた地面の穴に埋めて、ひと晩じっくり蒸し焼きにする。',
+    toppings:['刻み玉ねぎ','パクチー','サルサ・ボラチャ','ライム'],
+    tip:'肉の下で受けた肉汁でつくる「コンソメ（スープ）」と一緒に味わうのがお決まり。',
+    trivia:'英語の「バーベキュー」は、カリブの言葉に由来する「バルバコア」から来たと言われている。'
+  },
+  {
+    id:'birria', emoji:'🍲', cat:'goat',
+    name:'ビリア', es:'Birria', region:'ハリスコ州',
+    lead:'唐辛子とスパイスで煮込んだ肉を、真っ赤なスープにひたして食べるタコス。',
+    main:'伝統的には山羊肉。いまは牛肉も多い。',
+    tortilla:'とうもろこしのトルティーヤ',
+    cook:'乾燥唐辛子・にんにく・スパイスのアドボをもみ込み、時間をかけて煮込む（蒸し煮にする）。',
+    toppings:['刻み玉ねぎ','パクチー','ライム','煮汁のコンソメ'],
+    tip:'ティフアナ風は、トルティーヤを煮汁の脂にひたして鉄板で焼き、チーズを挟む「ケサビリア」。コンソメにつけて食べる。',
+    trivia:'ハリスコ州では、二日酔いの朝や祝いの席に欠かせない料理として親しまれている。'
+  },
+  {
+    id:'pescado', emoji:'🐟', cat:'sea',
+    name:'フィッシュタコス（バハ風）', es:'Tacos de pescado', region:'バハ・カリフォルニア州',
+    lead:'カラッと揚げた白身魚に、シャキシャキのキャベツとクリーミーなソース。港町生まれの爽やかなタコス。',
+    main:'白身魚（エビ版の「タコス・デ・カマロン」もある）。',
+    tortilla:'とうもろこしのトルティーヤ（店によって小麦粉）',
+    cook:'魚に衣をつけて揚げる。',
+    toppings:['千切りキャベツ','白いクリームソース','ピコ・デ・ガヨ','ライム'],
+    tip:'サルサや薬味がずらりと並んだカウンターから、自分で好きなだけのせるスタイルの店が多い。',
+    trivia:'太平洋岸の港町エンセナダの屋台が発祥とされ、いまではアメリカ西海岸でも定番になっている。'
+  },
+  {
+    id:'canasta', emoji:'🧺', cat:'other',
+    name:'タコス・デ・カナスタ', es:'Tacos de canasta', region:'トラスカラ州 → メキシコシティ',
+    lead:'籠にぎっしり詰めて蒸らした、しっとりやわらかい朝のタコス。',
+    main:'じゃがいも、豆のペースト（フリホーレス）、豚皮の煮込み（チチャロン）、アドボ肉など。',
+    tortilla:'とうもろこしのトルティーヤ',
+    cook:'具を包んだタコスに熱した油をからめ、布を敷いた籠に重ねて詰めて、その熱でしっとり蒸らす。',
+    toppings:['サルサ・ベルデ','野菜のピクルス'],
+    tip:'朝の通勤時間に、自転車の荷台に籠をのせて売りに来る。小ぶりなので何個か食べるのがふつう。',
+    trivia:'蒸らされてしっとりすることから「タコス・スダードス（汗をかいたタコス）」とも呼ばれる。'
+  },
+  {
+    id:'chapulines', emoji:'🦗', cat:'other',
+    name:'チャプリネス', es:'Tacos de chapulines', region:'オアハカ州',
+    lead:'炒ったバッタをのせた、パリッと香ばしいタコス。密林の冒険にいちばん似合う一品。',
+    main:'チャプリン（バッタ）。にんにく・ライム・唐辛子・塩で味つけする。',
+    tortilla:'とうもろこしのトルティーヤ',
+    cook:'下ゆでしたバッタを、鉄板や鍋でカラカラになるまで炒る。',
+    toppings:['ワカモレ','オアハカのチーズ（ケシージョ）','サルサ'],
+    tip:'見た目にひるんだら、ワカモレを多めにのせてどうぞ。エビの殻のような香ばしさとライムの酸味がくせになる。',
+    trivia:'オアハカの市場では、色も大きさも違うチャプリネスが山盛りで売られている。昔からの大事なたんぱく源。'
+  },
+  {
+    id:'rajas', emoji:'🫑', cat:'other',
+    name:'ラハス・コン・クレマ', es:'Tacos de rajas con crema', region:'プエブラ州など中央部',
+    lead:'焼いた青唐辛子をクリームで煮た、まろやかな野菜のタコス。',
+    main:'ポブラノ唐辛子、玉ねぎ、とうもろこしの粒、クリーム。',
+    tortilla:'とうもろこしのトルティーヤ',
+    cook:'ポブラノ唐辛子を直火で焦がして皮をむき、細切り（ラハ）にして、玉ねぎ・とうもろこしと一緒にクリームで煮る。',
+    toppings:['フレッシュチーズ（ケソ・フレスコ）','サルサ'],
+    tip:'ポブラノはピーマンに近い穏やかな辛さ。肉なしでも満足感がある。',
+    trivia:'「ポブラノ」は「プエブラの」という意味。プエブラは料理の都として知られる。'
+  }
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const catLabel = id => CATS.find(c => c.id === id).label;
+
+const grid = $('#grid'), dlg = $('#detail');
+let current = -1, pushed = false, lastFocus = null;
+
+/* 一覧 */
+grid.innerHTML = TACOS.map((t, i) => `
+  <li data-cat="${t.cat}">
+    <button class="wood-board" type="button" data-i="${i}" aria-haspopup="dialog">
+      <span class="cat">${esc(catLabel(t.cat))}</span>
+      <span class="emoji" aria-hidden="true">${t.emoji}</span>
+      <h3 class="carved">${esc(t.name)}</h3>
+      <span class="es" lang="es">${esc(t.es)}</span>
+      <span class="region">${esc(t.region)}</span>
+      <span class="lead">${esc(t.lead)}</span>
+      <span class="more">くわしく見る</span>
+    </button>
+  </li>`).join('');
+
+/* 絞り込み */
+const filters = $('#filters');
+filters.innerHTML = CATS.map(c => `<button type="button" data-cat="${c.id}" aria-pressed="${c.id === 'all'}">${esc(c.label)}</button>`).join('');
+function applyFilter(cat){
+  let n = 0;
+  grid.querySelectorAll('li').forEach(li => {
+    const show = cat === 'all' || li.dataset.cat === cat;
+    li.hidden = !show; if (show) n++;
+  });
+  filters.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat));
+  $('#count').textContent = `（${n}種）`;
+}
+filters.addEventListener('click', e => { const b = e.target.closest('button'); if (b) applyFilter(b.dataset.cat); });
+applyFilter('all');
+
+/* 詳細 */
+function visibleIndexes(){
+  return [...grid.querySelectorAll('li:not([hidden]) button')].map(b => +b.dataset.i);
+}
+function render(i){
+  const t = TACOS[i]; current = i;
+  $('#d-emoji').textContent = t.emoji;
+  $('#d-title').textContent = t.name;
+  $('#d-es').textContent = t.es;
+  $('#d-tags').innerHTML = `<span class="area-pin loc">${esc(t.region)}</span><span class="area-pin alt">${esc(catLabel(t.cat))}</span>`;
+  $('#d-body').innerHTML = `
+    <p class="d-lead">${esc(t.lead)}</p>
+    <dl class="d-specs">
+      <div class="spec"><dt>🥩 具材</dt><dd>${esc(t.main)}</dd></div>
+      <div class="spec"><dt>🌽 トルティーヤ</dt><dd>${esc(t.tortilla)}</dd></div>
+      <div class="spec wide"><dt>🔥 つくり方</dt><dd>${esc(t.cook)}</dd></div>
+      <div class="spec wide"><dt>🌶 トッピング・サルサ</dt><dd><ul class="toppings">${t.toppings.map(x => `<li>${esc(x)}</li>`).join('')}</ul></dd></div>
+    </dl>
+    <div class="d-note"><h3 class="carved">食べ方のコツ</h3><p>${esc(t.tip)}</p></div>
+    <div class="d-note"><h3 class="carved">豆知識</h3><p>${esc(t.trivia)}</p></div>`;
+  $('#d-body').scrollTop = 0;
+  const v = visibleIndexes(), k = v.indexOf(i);
+  const prev = TACOS[v[(k - 1 + v.length) % v.length]], next = TACOS[v[(k + 1) % v.length]];
+  const single = v.length < 2;
+  $('#d-prev').hidden = $('#d-next').hidden = single;
+  $('#d-prev').textContent = prev.name; $('#d-prev').dataset.id = prev.id; $('#d-prev').setAttribute('aria-label', `前のタコス：${prev.name}`);
+  $('#d-next').textContent = next.name; $('#d-next').dataset.id = next.id; $('#d-next').setAttribute('aria-label', `次のタコス：${next.name}`);
+  document.title = `${t.name} | タコス図鑑`;
+}
+function show(i){
+  render(i);
+  if (!dlg.open){ lastFocus = document.activeElement; dlg.showModal(); document.body.classList.add('locked'); }
+  $('#d-close').focus();
+}
+function hide(){
+  if (!dlg.open) return;
+  dlg.close(); document.body.classList.remove('locked');
+  document.title = 'タコス図鑑 | URAYAMA JUNGLE FIELD';
+  const card = grid.querySelector(`button[data-i="${current}"]`);
+  (card && !card.closest('li').hidden ? card : lastFocus)?.focus();
+}
+function fromHash(){
+  const i = TACOS.findIndex(t => '#' + t.id === location.hash);
+  if (i >= 0) show(i); else { pushed = false; hide(); }
+}
+function requestClose(){
+  if (pushed){ history.back(); }
+  else { history.replaceState(null, '', location.pathname + location.search); hide(); }
+}
+
+grid.addEventListener('click', e => {
+  const b = e.target.closest('button[data-i]'); if (!b) return;
+  pushed = true; location.hash = TACOS[+b.dataset.i].id;
+});
+$('#d-close').addEventListener('click', requestClose);
+dlg.addEventListener('cancel', e => { e.preventDefault(); requestClose(); });
+dlg.addEventListener('click', e => { if (e.target === dlg) requestClose(); });
+['#d-prev', '#d-next'].forEach(s => $(s).addEventListener('click', e => {
+  const id = e.currentTarget.dataset.id;
+  history.replaceState(null, '', '#' + id);
+  render(TACOS.findIndex(t => t.id === id));
+}));
+window.addEventListener('hashchange', fromHash);
+fromHash();
+</script>
